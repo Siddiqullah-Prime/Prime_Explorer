@@ -1,0 +1,125 @@
+﻿<Window x:Class="Prime_Explorer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Prime_Explorer"
+        mc:Ignorable="d"
+        Title="File Manager" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.1*" MaxHeight="35"/>
+            <RowDefinition x:Name="navMidRow" Height="*" MaxHeight="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid x:Name="navHeader" Grid.Row="0" Background="Black">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <Button Click="Button_Click_4" Width="70" Content="View" Background="Transparent" Foreground="White" BorderThickness="1" Margin="2"/>
+            </Grid>
+            <Grid Grid.Column="1">
+                <Label Name="itemsCountLabel" HorizontalAlignment="Right" Content="ItemsCount" Foreground="White"/>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="1" x:Name="navMenu" Background="Black">
+            
+        </Grid>
+        <Grid Grid.Row="2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.3*"/>
+            <ColumnDefinition Width="0.07*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Image Grid.Column="0" Grid.ColumnSpan="3" Source="C:\Users\USER\Pictures\501370.jpg" Stretch="UniformToFill"/>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0.1*"/>
+                <RowDefinition Height="0.3*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" MaxHeight="50" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.3*"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="=" BorderThickness="1" FontWeight="Bold" FontSize="15" VerticalContentAlignment="Center" BorderBrush="White" Height="40" Width="60" Margin="0,5" Background="Transparent" Foreground="White"/>
+                <Label Grid.Column="1" Content="File Manager" VerticalContentAlignment="Center" Height="40" FontWeight="ExtraBold" FontSize="15" Margin="0,5" Foreground="White"/>
+            </Grid>
+            <StackPanel Grid.Row="2" VerticalAlignment="Top" Margin="10" Background="Transparent">
+                <TextBox x:Name="searchBar" Background="Black" Foreground="White" BorderBrush="Lime" TextChanged="searchBar_TextChanged" KeyDown="searchBar_KeyDown" LostFocus="searchBar_LostFocus" GotFocus="TextBox_GotFocus" Text="Search" Height="30" Margin="0,1" VerticalContentAlignment="Center" Padding="5"/>
+                <Button Click="Button_Click" Content="This PC" Background="Black" Foreground="White" BorderBrush="White" Height="30" Margin="0,5"/>
+                <Button Content="Network" Background="Black" Foreground="White" BorderBrush="White" Height="30"/>
+                <ListBox Height="250" Margin="2,5" Name="testList" Background="Black" Foreground="White" BorderBrush="Lime"/>
+                <Button x:Name="confirmButton" Click="Button_Click_3" Content="Confirm" FontSize="20" Margin="0,5" Width="150" Background="Transparent" Foreground="White"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1">
+                <TextBlock Text="Quick Access" Foreground="Red" FontSize="20" FontWeight="Bold" Margin="5"/>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Column="1" MaxWidth="70">
+            <StackPanel>
+                <Button Click="Button_Click_2" Content="Share" Height="70" Foreground="White" Background="Transparent" BorderThickness="0"/>
+                <Button Click="Button_Click_2" Content="Copy" Height="70" Foreground="White" Background="Transparent" BorderThickness="0"/>
+                <Button Click="Button_Click_2" Content="Cut" Height="70" Foreground="White" Background="Transparent" BorderThickness="0"/>
+                <Button Name="pasteBtn" Click="Button_Click_2" Foreground="White" Content="Paste" Height="0" Background="Transparent" BorderThickness="0"/>
+                <Button Name="renBtn" Click="Button_Click_2" Content="Rename" Foreground="White" Height="70" Background="Transparent" BorderThickness="0"/>
+                <Button Click="Button_Click_2" Content="Delete" Foreground="White" Height="70" Background="Transparent" BorderThickness="0"/>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Column="2" VerticalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="0.1*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" MaxHeight="50" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.1*"/>
+                    <ColumnDefinition Width="0.1*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Height="40" Content="back" Click="Button_Click_1" x:Name="backBtn" Background="Transparent" BorderThickness="1" BorderBrush="White" Foreground="White" Margin="5,0,2.5,0"/>
+                <Button Grid.Column="1" Height="40" Content="forw" Click="Button_Click_1" Background="Transparent" BorderThickness="1" BorderBrush="White" Foreground="White" Margin="2.5,0,5,0"/>
+                <TextBox Height="40" KeyDown="dirPathTextBox_KeyDown" Grid.Column="2" x:Name="dirPathTextBox" BorderThickness="1" BorderBrush="Lime" Background="Black" Foreground="White" Padding="5,0" VerticalContentAlignment="Center" FontSize="20" Text="C:\" Margin="0,0,5,0"/>
+            </Grid>
+            <Grid Grid.Row="1">
+                <ListBox x:Name="itemsContainerPanel" SelectionChanged="itemsContainerPanel_SelectionChanged" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" SelectionMode="Extended" BorderThickness="0">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Background="Transparent"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type local:myDataItem}" >
+                            <StackPanel Margin="0,2" Width="150" Height="150" MouseLeftButtonDown="Grid_MouseLeftButtonDown" Tag="{Binding Tag}">
+                                <!--Icon Image-->
+                                <Image Source="{Binding imgPath}" Stretch="UniformToFill" Width="70" Height="70" Margin="0,10" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                <TextBlock Margin="7,0" Foreground="Red" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"  MouseLeftButtonDown="TextBlock_MouseLeftButtonDown" Text="{Binding Name}" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <ListBox x:Name="searchContainerPanel" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" SelectionMode="Single" Visibility="Collapsed" BorderThickness="0">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Background="Transparent"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type local:myDataItem}" >
+                            <StackPanel Margin="0,2" Width="150" Height="150" MouseLeftButtonDown="Grid_MouseLeftButtonDown" Tag="{Binding Tag}">
+                                <!--Icon Image-->
+                                <Image Source="{Binding imgPath}" Width="70" Height="70" Margin="0,10" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                <TextBlock MouseLeftButtonDown="TextBlock_MouseLeftButtonDown" Foreground="Red" TextWrapping="NoWrap" Margin="7,0" Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Grid>
+    </Grid>
+    </Grid>
+</Window>
